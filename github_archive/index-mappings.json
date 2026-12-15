@@ -100,9 +100,13 @@
    }
  ],
 "properties": {
+  {#- A mapped date `@timestamp` makes Elasticsearch treat the index as time-based and pick the time-based merge policy, even if no document
+      sets it. Leave it unmapped when `set_ingest_timestamp` is false. -#}
+  {%- if set_ingest_timestamp | default(false) %}
   "@timestamp": {
     "type": "date"
   },
+  {%- endif %}
   "created_at": {
     "type": "date"
   },

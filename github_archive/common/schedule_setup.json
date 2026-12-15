@@ -1,4 +1,4 @@
-{%- set p_set_ingest_timestamp = set_ingest_timestamp | default(true) %}
+{%- set p_set_ingest_timestamp = set_ingest_timestamp | default(false) %}
 {
   "name": "create-ingest-pipeline-pipeline",
   "operation": {
